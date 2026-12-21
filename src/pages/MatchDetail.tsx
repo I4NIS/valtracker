@@ -200,6 +200,7 @@ export function MatchDetail({ account, matchId, initialRound, initialDeath, back
           puuid={account.puuid}
           matchId={matchId}
           rounds={detail.rounds}
+          roster={detail.roster}
           selected={roundIndex}
           onSelect={setRoundIndex}
           minimap={detail.minimap}

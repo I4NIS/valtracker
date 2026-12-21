@@ -4,6 +4,7 @@ Les nouveautés de chaque version de Valtracker. Elles s'affichent aussi dans l'
 
 ## 1.1.2
 
+- **Rejouer un round.** Les actions d'un round défilent sur la minimap avec la position de chaque joueur, les morts, le spike et le nombre de joueurs en vie.
 - **Prochaine map.** Le bouton est de retour sur l'accueil : il montre la map qui a le plus de chance de tomber à ta prochaine game, et la chance de chaque map en rotation.
 
 ## 1.1.1

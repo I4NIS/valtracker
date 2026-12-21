@@ -22,6 +22,15 @@ export const CHANGELOG = (): Release[] => [
     date: "2026-12-21",
     changes: [
       {
+        title: t("Rejouer un round", "Replay a round"),
+        text: t(
+          "Les actions d'un round défilent sur la minimap avec la position de chaque joueur, les morts, le spike et le nombre de joueurs en vie.",
+          "A round's events play out on the minimap with every player's position, the deaths, the Spike and the number of players alive.",
+        ),
+        howTo: t("Ouvre un match, onglet Rounds, puis Rejouer.", "Open a match, Rounds tab, then Replay."),
+        page: "matches",
+      },
+      {
         title: t("Prochaine map", "Next map"),
         text: t(
           "Le bouton est de retour sur l'accueil : il montre la map qui a le plus de chance de tomber à ta prochaine game, et la chance de chaque map en rotation.",

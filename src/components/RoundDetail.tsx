@@ -1,15 +1,17 @@
 import "../styles/rounds.css";
 import { useEffect, useState } from "react";
-import type { PlayerSpot, RoundEvent, RoundLine } from "../lib/api";
+import type { PlayerSpot, RosterEntry, RoundEvent, RoundLine } from "../lib/api";
 import { agentIcon } from "../lib/assets";
 import { clock, fmt } from "../lib/format";
 import { findAbility, useAgentCatalog, weaponArt, type Catalog } from "../lib/gameAssets";
 import { t } from "../lib/i18n";
 import { rotatePoint, rotationStyle } from "../lib/minimap";
+import { hasReplay } from "../lib/replay";
 import { notAvailable } from "../lib/riot";
 import { FavoriteButton } from "./FavoriteButton";
 import { Art, fadeIn, KillMeans, meansLabel, SpikeGlyph } from "./GameArt";
 import { Icon } from "./Icon";
+import { RoundReplay } from "./RoundReplay";
 
 const ARMOR: Record<string, string> = {
   "Heavy Armor": "Bouclier lourd",
@@ -19,12 +21,13 @@ const ARMOR: Record<string, string> = {
 
 type Pane = "events" | "economy";
 
-type View = "events" | "plant" | "defuse";
+type View = "events" | "replay" | "plant" | "defuse";
 
 type Props = {
   puuid: string;
   matchId: string;
   rounds: RoundLine[];
+  roster: RosterEntry[];
   selected: number;
   onSelect: (index: number) => void;
   minimap: string | null;
@@ -41,7 +44,7 @@ function ceremonyText(round: RoundLine) {
 }
 const tone = (ally: boolean) => (ally ? "ally" : "enemy");
 
-export function RoundDetail({ puuid, matchId, rounds, selected, onSelect, minimap, rotation }: Props) {
+export function RoundDetail({ puuid, matchId, rounds, roster, selected, onSelect, minimap, rotation }: Props) {
   const index = Math.min(selected, rounds.length - 1);
   const round = rounds[index];
   const catalog = useAgentCatalog();
@@ -49,19 +52,24 @@ export function RoundDetail({ puuid, matchId, rounds, selected, onSelect, minima
   const [hover, setHover] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
   const [snap, setSnap] = useState<View>("events");
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     setHover(null);
     setPinned(null);
+    setStep(0);
   }, [index]);
 
   if (!round) return <div className="empty">{t("Aucun round à afficher.", "No rounds to show.")}</div>;
 
   const hasDefuse = round.events.some((event) => event.kind === "defuse");
-  const view: View = snap === "plant" && round.planted ? "plant" : snap === "defuse" && hasDefuse ? "defuse" : "events";
-  const views: View[] = ["events", ...(round.planted ? ["plant" as const] : []), ...(hasDefuse ? ["defuse" as const] : [])];
-  const focus = view === "events" ? (hover ?? pinned) : null;
-  const pick = (event: number) => setPinned((current) => (current === event ? null : event));
+  const canReplay = roster.length > 0 && hasReplay(round.events);
+  const current = Math.min(step, round.events.length - 1);
+  const view: View = snap === "replay" && canReplay ? "replay" : snap === "plant" && round.planted ? "plant" : snap === "defuse" && hasDefuse ? "defuse" : "events";
+  const views: View[] = ["events", ...(canReplay ? ["replay" as const] : []), ...(round.planted ? ["plant" as const] : []), ...(hasDefuse ? ["defuse" as const] : [])];
+  const focus = view === "events" ? (hover ?? pinned) : view === "replay" ? current : null;
+  const pick = (event: number) => (view === "replay" ? setStep(event) : setPinned((current) => (current === event ? null : event)));
+  const labels = VIEW_LABELS();
 
   return (
     <div className="stack" style={{ gap: 18 }}>
@@ -95,19 +103,32 @@ export function RoundDetail({ puuid, matchId, rounds, selected, onSelect, minima
       )}
 
       <div className="round-layout">
-        <RoundMap
-          events={round.events}
-          minimap={minimap}
-          rotation={rotation}
-          focus={focus}
-          catalog={catalog}
-          onHover={setHover}
-          onPick={pick}
-          view={view}
-          views={views}
-          onView={setSnap}
-          spots={view === "plant" ? round.plantPositions : view === "defuse" ? round.defusePositions : undefined}
-        />
+        <div className="stack" style={{ gap: 10, minWidth: 0 }}>
+          {views.length > 1 && (
+            <div className="segmented" role="tablist" aria-label={t("Affichage de la minimap", "Minimap view")} style={{ alignSelf: "flex-start" }}>
+              {views.map((item) => (
+                <button key={item} type="button" role="tab" aria-selected={view === item} className={view === item ? "active" : undefined} onClick={() => setSnap(item)}>
+                  {labels[item]}
+                </button>
+              ))}
+            </div>
+          )}
+          {view === "replay" ? (
+            <RoundReplay key={index} events={round.events} roster={roster} minimap={minimap} rotation={rotation} step={current} onStep={setStep} describe={actionText} />
+          ) : (
+            <RoundMap
+              events={round.events}
+              minimap={minimap}
+              rotation={rotation}
+              focus={focus}
+              catalog={catalog}
+              onHover={setHover}
+              onPick={pick}
+              view={view}
+              spots={view === "plant" ? round.plantPositions : view === "defuse" ? round.defusePositions : undefined}
+            />
+          )}
+        </div>
 
         <section className="stack" style={{ gap: 12, minWidth: 0 }}>
           <div className="row between" style={{ alignItems: "flex-start", gap: 16 }}>
@@ -198,13 +219,12 @@ type MapProps = {
   onHover: (index: number | null) => void;
   onPick: (index: number) => void;
   view: View;
-  views: View[];
-  onView: (view: View) => void;
   spots: PlayerSpot[] | undefined;
 };
 
 const VIEW_LABELS = (): Record<View, string> => ({
   events: t("Actions", "Events"),
+  replay: t("Rejouer", "Replay"),
   plant: t("Au plant", "At plant"),
   defuse: t("Au défuse", "At defuse"),
 });
@@ -220,10 +240,9 @@ function actionText(event: RoundEvent) {
   return event.actorMe ? t("Tu désamorces le spike", "You defuse the Spike") : t(`${event.actor} désamorce le spike`, `${event.actor} defuses the Spike`);
 }
 
-function RoundMap({ events, minimap, rotation, focus, catalog, onHover, onPick, view, views, onView, spots }: MapProps) {
+function RoundMap({ events, minimap, rotation, focus, catalog, onHover, onPick, view, spots }: MapProps) {
   const snapshot = view !== "events";
   const spike = snapshot ? events.find((event) => event.kind === view) : undefined;
-  const labels = VIEW_LABELS();
   const marks = events.flatMap((event, index) => {
     if (!event.position || (snapshot && event !== spike)) return [];
     const at = rotatePoint(event.position, rotation);
@@ -235,15 +254,6 @@ function RoundMap({ events, minimap, rotation, focus, catalog, onHover, onPick, 
 
   return (
     <div className="stack" style={{ gap: 10, minWidth: 0 }}>
-      {views.length > 1 && (
-        <div className="segmented" role="tablist" aria-label={t("Affichage de la minimap", "Minimap view")} style={{ alignSelf: "flex-start" }}>
-          {views.map((item) => (
-            <button key={item} type="button" role="tab" aria-selected={view === item} className={view === item ? "active" : undefined} onClick={() => onView(item)}>
-              {labels[item]}
-            </button>
-          ))}
-        </div>
-      )}
       <div className={`minimap round-map${shown ? " has-focus" : ""}${snapshot ? " snapshot" : ""}`} onMouseLeave={() => onHover(null)}>
         {minimap && <img src={minimap} alt={t("Minimap", "Minimap")} width={1024} height={1024} decoding="async" {...fadeIn} style={rotationStyle(rotation)} />}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
