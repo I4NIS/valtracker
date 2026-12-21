@@ -180,7 +180,11 @@ export type RoundEvent = {
   site: string | null;
   position?: Position | null;
   actorPosition?: Position | null;
+  targetSlot?: number | null;
+  track?: [slot: number, x: number, y: number][];
 };
+
+export type RosterEntry = { name: string; agentId: string | null; ally: boolean; me: boolean };
 
 export type EconomyLine = {
   name: string;
@@ -277,6 +281,7 @@ export type MatchDetail = {
   accolades?: MatchAccolade[];
   teams: TeamBlock[];
   rounds: RoundLine[];
+  roster: RosterEntry[];
   deathReviews: Death[];
   flaws: Flaw[];
   riot?: RiotPerformance;

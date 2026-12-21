@@ -85,6 +85,18 @@ pub struct RoundEvent {
     pub site: Option<String>,
     pub position: Option<Position>,
     pub actor_position: Option<Position>,
+    pub target_slot: Option<usize>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub track: Vec<(usize, f64, f64)>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RosterEntry {
+    pub name: String,
+    pub agent_id: Option<String>,
+    pub ally: bool,
+    pub me: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -229,6 +241,7 @@ pub struct MatchDetail {
     pub accolades: Vec<crate::career::MatchAccolade>,
     pub teams: Vec<TeamBlock>,
     pub rounds: Vec<RoundLine>,
+    pub roster: Vec<RosterEntry>,
     pub death_reviews: Vec<Death>,
     pub flaws: Vec<Flaw>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -363,6 +376,10 @@ pub fn attack_side(round: usize, attack_first: bool) -> bool {
         12..24 => !attack_first,
         _ => ((round - 24) % 2 == 0) == attack_first,
     }
+}
+
+fn short(value: f64) -> f64 {
+    (value * 10_000.0).round() / 10_000.0
 }
 
 pub fn attacks_first(game: &Value, team: &str) -> bool {
@@ -508,6 +525,16 @@ pub fn analyze(
     }
     let find_line = |id: &str| line_of.get(id).map(|index| &lines[*index]);
 
+    let roster: Vec<RosterEntry> = lines
+        .iter()
+        .map(|line| RosterEntry {
+            name: line.name.clone(),
+            agent_id: line.agent_id.clone(),
+            ally: team_of(&line.puuid) == Some(my_team.as_str()),
+            me: line.is_me,
+        })
+        .collect();
+
     let attack_first = attacks_first(game, &my_team);
 
     let my_deaths: Vec<&Value> = {
@@ -546,6 +573,16 @@ pub fn analyze(
                     id == puuid,
                 )
             };
+            let track = |event: &Value| -> Vec<(usize, f64, f64)> {
+                let list = event.pointer("/player_locations").and_then(Value::as_array).unwrap_or(&empty);
+                list.iter()
+                    .filter_map(|entry| {
+                        let slot = *line_of.get(text(entry, "/player/puuid")?)?;
+                        let spot = projector.position(point(entry, "/location")?)?;
+                        Some((slot, short(spot.x), short(spot.y)))
+                    })
+                    .collect()
+            };
             let mut events: Vec<RoundEvent> = round_kills(index)
                 .iter()
                 .map(|kill| {
@@ -576,6 +613,8 @@ pub fn analyze(
                         site: None,
                         position: point(kill, "/location").and_then(|spot| projector.position(spot)),
                         actor_position,
+                        target_slot: text(kill, "/victim/puuid").and_then(|id| line_of.get(id).copied()),
+                        track: track(kill),
                     }
                 })
                 .collect();
@@ -602,6 +641,8 @@ pub fn analyze(
                     site: text(action, "/site").map(str::to_string),
                     position: point(action, "/location").and_then(|spot| projector.position(spot)),
                     actor_position: None,
+                    target_slot: None,
+                    track: track(action),
                 });
             }
             events.sort_by(|a, b| a.time_s.total_cmp(&b.time_s));
@@ -895,6 +936,7 @@ pub fn analyze(
         accolades: Vec::new(),
         teams,
         rounds: round_lines,
+        roster,
         death_reviews: deaths,
         flaws,
         riot: riot::performance(me),
@@ -1166,6 +1208,11 @@ mod tests {
             .collect();
         assert_eq!(spots, [("plant", Some((50.0, 50.0)), None), ("kill", Some((70.0, 60.0)), Some((90.0, 80.0)))]);
         assert!(detail.rounds[0].plant_positions.is_none() && detail.rounds[0].defuse_positions.is_none());
+        let slot = |name: &str| detail.roster.iter().position(|entry| entry.name == name).unwrap();
+        let kill = &detail.rounds[0].events[1];
+        assert_eq!((kill.target_slot, kill.track.as_slice()), (Some(slot("me")), [(slot("foe"), 0.9, 0.8)].as_slice()));
+        assert!(detail.roster[slot("me")].me && detail.roster[slot("me")].ally && !detail.roster[slot("foe")].ally);
+        assert!(detail.rounds[0].events[0].track.is_empty());
 
         game["rounds"][0]["plant"]["player_locations"] = json!([
             { "player": { "puuid": "foe" }, "location": { "x": 100, "y": 0 } },
