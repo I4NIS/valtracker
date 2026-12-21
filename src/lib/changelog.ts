@@ -18,41 +18,15 @@ export const FIRST_TRACKED = "1.0.4";
 
 export const CHANGELOG = (): Release[] => [
   {
-    version: "1.1.0",
-    date: "2026-11-11",
+    version: "1.1.1",
+    date: "2026-12-21",
     changes: [
       {
-        title: t("Prochaine map", "Next map"),
+        title: t("Accueil allégé", "Lighter home page"),
         text: t(
-          "Un bouton sur l'accueil montre la map qui a le plus de chance de tomber à ta prochaine game, et la chance de chaque map en rotation, d'après les maps de tes dernières games.",
-          "A home page button shows the map most likely to come up in your next game, and the chance of each map in rotation, based on the maps of your last games.",
+          "Les boutons Prochaine game et Prochaine map sont retirés de l'accueil, avec la prédiction de victoire.",
+          "The Next game and Next map buttons are removed from the home page, along with the win prediction.",
         ),
-        howTo: t("Accueil, bouton Prochaine map, à côté de Prochaine game.", "Home page, Next map button, next to Next game."),
-        page: "home",
-      },
-      {
-        title: t("Chance de victoire sur l'accueil", "Chance to win on the home page"),
-        text: t(
-          "Le bouton Prochaine game affiche directement ta chance de victoire estimée, calculée en arrière-plan avec ton dernier agent et ton groupe actuel.",
-          "The Next game button shows your estimated chance to win right away, computed in the background with your last agent and your current group.",
-        ),
-        howTo: t("Ouvre le bouton pour changer la map, l'agent, le groupe ou les agents.", "Open the button to change the map, agent, group or agents."),
-        page: "home",
-      },
-    ],
-  },
-  {
-    version: "1.0.9",
-    date: "2026-11-10",
-    changes: [
-      {
-        title: t("Prochaine game", "Next game"),
-        text: t(
-          "Un bouton sur l'accueil estime ta chance de victoire à partir de la map, de ton agent, de ton groupe et des agents alliés et adverses, avec la fiabilité du modèle mesurée sur tes matchs. Il montre aussi ton taux de victoire dans des conditions pareilles : heure, jour, session, série et pause.",
-          "A home page button estimates your chance to win from the map, your agent, your group and the allied and enemy agents, with the model's reliability measured on your matches. It also shows your win rate in similar conditions: hour, day, session, streak and break.",
-        ),
-        howTo: t("Accueil, bouton Prochaine game. Tous les choix sont facultatifs.", "Home page, Next game button. Every choice is optional."),
-        page: "home",
       },
     ],
   },

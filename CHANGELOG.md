@@ -2,6 +2,10 @@
 
 Les nouveautés de chaque version de Valtracker. Elles s'affichent aussi dans l'application après une mise à jour, et dans Paramètres, Général, Version, Nouveautés.
 
+## 1.1.1
+
+- **Accueil allégé.** Les boutons Prochaine game et Prochaine map sont retirés de l'accueil, avec la prédiction de victoire.
+
 ## 1.1.0
 
 - **Prochaine map.** Un bouton sur l'accueil montre la map qui a le plus de chance de tomber à ta prochaine game, et la chance de chaque map en rotation, d'après les maps de tes dernières games.
