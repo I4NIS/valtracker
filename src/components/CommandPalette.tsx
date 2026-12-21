@@ -40,6 +40,7 @@ const PAGES = (): { page: Page; label: string; icon: IconName; keywords: string 
   { page: "maps", label: t("Maps", "Maps"), icon: "maps", keywords: t("cartes attaque defense", "attack defense") },
   { page: "weapons", label: t("Armes", "Weapons"), icon: "weapons", keywords: t("weapons precision headshots", "guns accuracy headshots") },
   { page: "duels", label: t("Duels", "Duels"), icon: "duels", keywords: t("opening clutch matchups", "opening clutch matchups") },
+  { page: "teammates", label: t("Coéquipiers", "Teammates"), icon: "teammates", keywords: t("amis duo groupe stack trade", "friends duo party stack trade") },
   { page: "heatmaps", label: t("Heatmaps", "Heatmaps"), icon: "heatmaps", keywords: t("positions morts kills carte chaleur", "positions deaths kills map heat") },
   { page: "journal", label: t("Journal", "Journal"), icon: "journal", keywords: t("notes tags", "notes tags") },
   { page: "settings", label: t("Paramètres", "Settings"), icon: "settings", keywords: t("settings comptes cle api reglages options", "settings accounts api key preferences options") },

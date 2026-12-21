@@ -22,6 +22,15 @@ export const CHANGELOG = (): Release[] => [
     date: "2026-12-21",
     changes: [
       {
+        title: t("Coéquipiers", "Teammates"),
+        text: t(
+          "Une page montre chaque joueur de ton groupe : votre taux de victoire, ton RR, vos maps, ses agents, vos matchs, et qui venge les morts de l'autre. Elle compare aussi tes résultats en solo et en groupe.",
+          "A page shows every player from your party: your win rate, your RR, your maps, their agents, your matches, and who trades the other's deaths. It also compares your solo and party results.",
+        ),
+        howTo: t("Dans le menu, sous Duels. Clique sur un joueur pour son détail.", "In the menu, below Duels. Click a player for the details."),
+        page: "teammates",
+      },
+      {
         title: t("Accueil allégé", "Lighter home page"),
         text: t(
           "Les boutons Prochaine game et Prochaine map sont retirés de l'accueil, avec la prédiction de victoire.",

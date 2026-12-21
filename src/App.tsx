@@ -25,6 +25,7 @@ import { Maps } from "./pages/Maps";
 import { Progression } from "./pages/Progression";
 import { MatchDetail } from "./pages/MatchDetail";
 import { Matches } from "./pages/Matches";
+import { Teammates } from "./pages/Teammates";
 import { Weapons } from "./pages/Weapons";
 
 const loadOnboarding = () => import("./pages/Onboarding");
@@ -54,6 +55,7 @@ const PAGE_BACK: Record<Page, () => string> = {
   maps: () => t("Retour aux maps", "Back to maps"),
   weapons: () => t("Retour aux armes", "Back to weapons"),
   duels: () => t("Retour aux duels", "Back to duels"),
+  teammates: () => t("Retour aux coéquipiers", "Back to teammates"),
   heatmaps: () => t("Retour aux heatmaps", "Back to heatmaps"),
   journal: () => t("Retour au journal", "Back to journal"),
   settings: () => t("Retour aux paramètres", "Back to settings"),
@@ -61,7 +63,7 @@ const PAGE_BACK: Record<Page, () => string> = {
 
 const mainNode = () => document.querySelector<HTMLElement>(".main");
 
-const SINGLE_ACCOUNT_PAGES: Page[] = ["progress", "agents", "maps", "weapons", "duels", "heatmaps", "journal"];
+const SINGLE_ACCOUNT_PAGES: Page[] = ["progress", "agents", "maps", "weapons", "duels", "teammates", "heatmaps", "journal"];
 
 function shallowEqual<T extends object>(a: T, b: T): boolean {
   const keys = Object.keys(b) as (keyof T)[];
@@ -332,6 +334,7 @@ export default function App() {
             {single && page === "maps" && <Maps account={single} refreshKey={refreshKey} onOpenRound={showMatch} />}
             {single && page === "weapons" && <Weapons account={single} refreshKey={refreshKey} onOpenRound={showMatch} />}
             {single && page === "duels" && <Duels account={single} refreshKey={refreshKey} onOpenRound={showMatch} />}
+            {single && page === "teammates" && <Teammates account={single} refreshKey={refreshKey} onOpenMatch={showMatch} />}
             {single && page === "journal" && <Journal account={single} refreshKey={refreshKey} onOpenMatch={showMatch} />}
             {page === "settings" && (
               <Suspense fallback={null}>

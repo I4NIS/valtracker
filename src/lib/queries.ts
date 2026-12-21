@@ -9,6 +9,7 @@ import { getMapHistory, getMapRotation, getMapStats } from "./mapStats";
 import { peek, prefetch, type Query } from "./query";
 import { getActs } from "./ranked";
 import { getAccolades, getAgentMastery } from "./career";
+import { getTeammates } from "./teammates";
 import { getWarmup } from "./warmup";
 import { getWeaponHistory, getWeaponStats } from "./weapons";
 
@@ -57,6 +58,7 @@ export const queries = {
     fetch: () => getWeaponHistory(puuid, season, weapon, deaths),
   }),
   duels: (puuid: string, season: Season) => ({ key: `duels|${puuid}|${s(season)}`, fetch: () => getDuels(puuid, season) }),
+  teammates: (puuid: string, season: Season) => ({ key: `teammates|${puuid}|${s(season)}`, fetch: () => getTeammates(puuid, season) }),
   notes: (puuid: string) => ({ key: `journal|notes|${puuid}`, fetch: () => journal.listNotes(puuid) }),
   tags: (puuid: string) => ({ key: `journal|tags|${puuid}`, fetch: () => journal.listTags(puuid) }),
   note: (puuid: string, matchId: string) => ({ key: `journal|note|${puuid}|${matchId}`, fetch: () => journal.getNote(puuid, matchId) }),
@@ -82,6 +84,7 @@ const NEEDS: Record<string, string[]> = {
   maps: ["maps|"],
   weapons: ["weapons|"],
   duels: ["duels|"],
+  teammates: ["teammates|"],
   journal: ["journal|"],
   settings: ["thresholds"],
 };
@@ -127,6 +130,7 @@ function accountOnly(puuid: string, current: Season): Query<unknown>[] {
     queries.maps(puuid, current),
     queries.weapons(puuid, current),
     queries.duels(puuid, current),
+    queries.teammates(puuid, current),
     queries.acts(puuid),
     queries.accolades(puuid),
     queries.mastery(puuid),

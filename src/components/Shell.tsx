@@ -17,6 +17,7 @@ export type Page =
   | "maps"
   | "weapons"
   | "duels"
+  | "teammates"
   | "heatmaps"
   | "journal"
   | "settings";
@@ -41,6 +42,7 @@ const NAV = (): { title: string; items: { page: Page; label: string; icon: IconN
       { page: "maps", label: t("Maps", "Maps"), icon: "maps" },
       { page: "weapons", label: t("Armes", "Weapons"), icon: "weapons" },
       { page: "duels", label: t("Duels", "Duels"), icon: "duels" },
+      { page: "teammates", label: t("Coéquipiers", "Teammates"), icon: "teammates" },
       { page: "heatmaps", label: t("Heatmaps", "Heatmaps"), icon: "heatmaps" },
     ],
   },
