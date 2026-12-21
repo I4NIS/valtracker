@@ -4,6 +4,7 @@ Les nouveautés de chaque version de Valtracker. Elles s'affichent aussi dans l'
 
 ## 1.1.1
 
+- **Coéquipiers.** Une page montre chaque joueur de ton groupe : votre taux de victoire, ton RR, vos maps, ses agents, vos matchs, et qui venge les morts de l'autre. Elle compare aussi tes résultats en solo et en groupe.
 - **Accueil allégé.** Les boutons Prochaine game et Prochaine map sont retirés de l'accueil, avec la prédiction de victoire.
 
 ## 1.1.0
