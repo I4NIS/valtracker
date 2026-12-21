@@ -78,7 +78,7 @@ struct Entry {
 const ENTRY_OVERHEAD: usize = 64;
 const HISTORY_GROUP: &str = "|WeaponHistories(";
 const LIST_REPORTS: [&str; 6] = ["FilterOptions", "Recent(", "Flaws", "Notes", "Tags", "Favorites"];
-const SEASON_REPORTS: [&str; 6] = ["Overview(", "Progression(", "Agents(", "Maps(", "Weapons(", "Duels("];
+const SEASON_REPORTS: [&str; 7] = ["Overview(", "Progression(", "Agents(", "Maps(", "Weapons(", "Duels(", "Teammates("];
 
 fn size(key: &str, json: &str) -> usize {
     key.len() + json.len() + ENTRY_OVERHEAD

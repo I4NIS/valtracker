@@ -6,7 +6,7 @@ use tauri::{AppHandle, Manager};
 use crate::error::{AppError, AppResult};
 use crate::state::{AppState, Claim};
 use crate::stats::Filters;
-use crate::{agent_stats, crosshair, duels, favorites, journal, map_detail, map_stats, progression, scan, stats, warmup, weapon_stats};
+use crate::{agent_stats, crosshair, duels, favorites, journal, map_detail, map_stats, progression, scan, stats, teammates, warmup, weapon_stats};
 
 #[derive(Debug, Clone)]
 pub enum Report {
@@ -20,6 +20,7 @@ pub enum Report {
     MapHistory(String),
     Weapons(Option<String>),
     Duels(Option<String>),
+    Teammates(Option<String>),
     Notes,
     Tags,
     Favorites,
@@ -53,6 +54,7 @@ impl Report {
             Report::MapHistory(map_id) => json(map_detail::map_history(conn, puuid, map_id)),
             Report::Weapons(season) => json(weapon_stats::report(conn, puuid, season.as_deref())),
             Report::Duels(season) => json(duels::duels(conn, puuid, season.as_deref())),
+            Report::Teammates(season) => json(teammates::report(conn, puuid, season.as_deref())),
             Report::Notes => json(journal::entries(conn, puuid)),
             Report::Tags => json(journal::tag_stats(conn, puuid)),
             Report::Favorites => json(favorites::entries(conn, puuid)),
@@ -232,7 +234,14 @@ pub fn run(state: &AppState, puuid: &str, newer: &dyn Fn() -> bool) {
     }
     drop(season_claims);
     drop(total_claims);
-    let mut list = vec![Report::Overview(Filters::default()), Report::Progression(None), Report::Crosshairs, Report::Warmup(current.map(str::to_string))];
+    let mut list = vec![
+        Report::Teammates(current.map(str::to_string)),
+        Report::Overview(Filters::default()),
+        Report::Progression(None),
+        Report::Crosshairs,
+        Report::Warmup(current.map(str::to_string)),
+        Report::Teammates(None),
+    ];
     list.extend(state.read(|conn| Ok(played_maps(conn, puuid))).unwrap_or_default().into_iter().map(Report::MapHistory));
     compute(state, puuid, list, &cancelled);
 }

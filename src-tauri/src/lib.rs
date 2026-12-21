@@ -38,6 +38,7 @@ mod storage;
 mod sync;
 mod tray;
 mod warmup;
+mod teammates;
 mod thresholds;
 
 use tauri::Manager;
@@ -110,6 +111,7 @@ pub fn run() {
             weapon_stats::get_weapon_stats,
             weapon_stats::get_weapon_history,
             duels::get_duels,
+            teammates::get_teammates,
             journal::get_note,
             journal::save_note,
             journal::list_notes,

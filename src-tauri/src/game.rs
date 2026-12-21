@@ -271,6 +271,8 @@ pub struct Player<'a> {
     #[serde(borrow)]
     pub team_id: Text<'a>,
     #[serde(borrow)]
+    pub party_id: Text<'a>,
+    #[serde(borrow)]
     pub agent: Named<'a>,
     #[serde(borrow)]
     pub customization: Customization<'a>,
