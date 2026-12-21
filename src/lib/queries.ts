@@ -6,6 +6,7 @@ import { whenIdle } from "./idle";
 import { favorites } from "./favorites";
 import { journal } from "./journal";
 import { getMapHistory, getMapRotation, getMapStats } from "./mapStats";
+import { getMapDraws } from "./mapOdds";
 import { peek, prefetch, type Query } from "./query";
 import { getActs } from "./ranked";
 import { getAccolades, getAgentMastery } from "./career";
@@ -59,6 +60,7 @@ export const queries = {
   }),
   duels: (puuid: string, season: Season) => ({ key: `duels|${puuid}|${s(season)}`, fetch: () => getDuels(puuid, season) }),
   teammates: (puuid: string, season: Season) => ({ key: `teammates|${puuid}|${s(season)}`, fetch: () => getTeammates(puuid, season) }),
+  mapDraws: (puuid: string) => ({ key: `mapDraws|${puuid}`, fetch: () => getMapDraws(puuid) }),
   notes: (puuid: string) => ({ key: `journal|notes|${puuid}`, fetch: () => journal.listNotes(puuid) }),
   tags: (puuid: string) => ({ key: `journal|tags|${puuid}`, fetch: () => journal.listTags(puuid) }),
   note: (puuid: string, matchId: string) => ({ key: `journal|note|${puuid}|${matchId}`, fetch: () => journal.getNote(puuid, matchId) }),

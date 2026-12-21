@@ -22,6 +22,7 @@ mod heatmap;
 mod henrik;
 mod http;
 mod models;
+mod next_map;
 mod notify;
 mod patches;
 mod progression;
@@ -111,6 +112,7 @@ pub fn run() {
             weapon_stats::get_weapon_stats,
             weapon_stats::get_weapon_history,
             duels::get_duels,
+            next_map::get_map_draws,
             teammates::get_teammates,
             journal::get_note,
             journal::save_note,

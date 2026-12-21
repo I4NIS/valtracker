@@ -27,6 +27,7 @@ pub enum Report {
     Crosshairs,
     Warmup(Option<String>),
     Patches(Option<String>),
+    MapDraws,
 }
 
 fn json<T: Serialize>(value: AppResult<T>) -> AppResult<String> {
@@ -60,6 +61,7 @@ impl Report {
             Report::Favorites => json(favorites::entries(conn, puuid)),
             Report::Crosshairs => json(crosshair::report(conn, puuid)),
             Report::Warmup(season) => json(warmup::report(conn, puuid, season.as_deref())),
+            Report::MapDraws => json(crate::next_map::draws(conn, puuid)),
             Report::Patches(season) => json(crate::patches::report(conn, puuid, season.as_deref())),
         }
     }

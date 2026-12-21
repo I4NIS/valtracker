@@ -1,0 +1,118 @@
+.nextmap-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nextmap-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nextmap-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: color-mix(in srgb, #05060a 55%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.nextmap-dialog {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.nextmap-dialog:focus-visible {
+  outline: none;
+}
+
+.nextmap-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 0;
+}
+
+.nextmap-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nextmap-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 24px 22px;
+}
+
+.nextmap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nextmap-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) minmax(60px, 140px) 48px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 12px;
+  background: var(--raised);
+  font-size: 14px;
+}
+
+.nextmap-row .faint {
+  font-size: 12px;
+}
+
+.nextmap-thumb {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.nextmap-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--field);
+  overflow: hidden;
+}
+
+.nextmap-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.nextmap-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.nextmap-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}

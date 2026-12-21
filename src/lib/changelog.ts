@@ -18,6 +18,21 @@ export const FIRST_TRACKED = "1.0.4";
 
 export const CHANGELOG = (): Release[] => [
   {
+    version: "1.1.2",
+    date: "2026-12-21",
+    changes: [
+      {
+        title: t("Prochaine map", "Next map"),
+        text: t(
+          "Le bouton est de retour sur l'accueil : il montre la map qui a le plus de chance de tomber à ta prochaine game, et la chance de chaque map en rotation.",
+          "The button is back on the home page: it shows the map most likely to come up in your next game, and the chance of each map in rotation.",
+        ),
+        howTo: t("Accueil, bouton Prochaine map.", "Home page, Next map button."),
+        page: "home",
+      },
+    ],
+  },
+  {
     version: "1.1.1",
     date: "2026-12-21",
     changes: [
@@ -33,8 +48,8 @@ export const CHANGELOG = (): Release[] => [
       {
         title: t("Accueil allégé", "Lighter home page"),
         text: t(
-          "Les boutons Prochaine game et Prochaine map sont retirés de l'accueil, avec la prédiction de victoire.",
-          "The Next game and Next map buttons are removed from the home page, along with the win prediction.",
+          "Le bouton Prochaine game est retiré de l'accueil, avec la prédiction de victoire.",
+          "The Next game button is removed from the home page, along with the win prediction.",
         ),
       },
     ],

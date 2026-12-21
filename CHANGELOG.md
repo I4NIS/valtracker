@@ -2,6 +2,10 @@
 
 Les nouveautés de chaque version de Valtracker. Elles s'affichent aussi dans l'application après une mise à jour, et dans Paramètres, Général, Version, Nouveautés.
 
+## 1.1.2
+
+- **Prochaine map.** Le bouton est de retour sur l'accueil : il montre la map qui a le plus de chance de tomber à ta prochaine game, et la chance de chaque map en rotation.
+
 ## 1.1.1
 
 - **Coéquipiers.** Une page montre chaque joueur de ton groupe : votre taux de victoire, ton RR, vos maps, ses agents, vos matchs, et qui venge les morts de l'autre. Elle compare aussi tes résultats en solo et en groupe.
